@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/card.tsx","./src/components/cardgrid.tsx","./src/components/viewer3d.tsx","./src/services/pokeapi.ts","./src/store/usestore.test.ts","./src/store/usestore.ts","./src/three/pokeball.tsx","./src/three/pokemonbillboard.tsx"],"version":"5.9.3"}
