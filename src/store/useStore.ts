@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { fetchInitialPokemon, fetchPokemonDetails, type PokemonCard } from '../services/pokeapi';
+import { fetchInitialPokemon, fetchPokemonDetails, type PokemonCard } from '@/services/pokeapi';
 
 export type StoreState = {
   cards: PokemonCard[];

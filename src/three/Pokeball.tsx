@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-function createPokeballTexture(size = 1024) {
+function createPokeballTexture(size = 512) {
   const canvas = document.createElement('canvas');
   canvas.width = size; canvas.height = size;
   const ctx = canvas.getContext('2d')!;
@@ -32,13 +32,13 @@ type Props = {
 
 export default function Pokeball({ position = [0, 0, 0] }: Props) {
   const ref = useRef<THREE.Mesh>(null!);
-  const mat = useRef<THREE.MeshStandardMaterial>(null!);
+  const mat = useRef<THREE.MeshBasicMaterial>(null!);
   const textureRef = useRef<THREE.Texture | null>(null);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     ref.current.rotation.y = t * 0.8;
-    ref.current.position.y = 0.4 + Math.sin(t * 1.6) * 0.08;
+    ref.current.position.y = 0.3 + Math.sin(t * 1.6) * 0.06;
   });
 
   // Lazy create texture on first render (client only)
@@ -47,9 +47,10 @@ export default function Pokeball({ position = [0, 0, 0] }: Props) {
   }
 
   return (
-    <mesh ref={ref} position={position} castShadow>
-      <sphereGeometry args={[0.6, 64, 64]} />
-      <meshStandardMaterial ref={mat} map={textureRef.current ?? undefined} metalness={0.1} roughness={0.35} />
+    <mesh ref={ref} position={position}>
+      <sphereGeometry args={[0.45, 32, 32]} />
+      {/* Use basic material to avoid lighting/shading (no "sombra") */}
+      <meshBasicMaterial ref={mat} map={textureRef.current ?? undefined} />
     </mesh>
   );
 }

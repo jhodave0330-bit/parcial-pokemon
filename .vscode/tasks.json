@@ -80,6 +80,32 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Open Dev in Browser",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-Command",
+				"Start-Process http://localhost:5173"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Open Preview in Browser",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-Command",
+				"Start-Process http://localhost:4173"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

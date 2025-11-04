@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import CardGrid from './components/CardGrid';
-import Viewer3D from './components/Viewer3D';
-import useStore, { type StoreState } from './store/useStore';
+import { Suspense, lazy, useEffect } from 'react';
+import CardGrid from '@/components/CardGrid';
+const Viewer3D = lazy(() => import('@/components/Viewer3D'));
+import useStore, { type StoreState } from '@/store/useStore';
 
 export default function App() {
   const load = useStore((s: StoreState) => s.loadInitial);
@@ -30,7 +30,9 @@ export default function App() {
       </header>
       <CardGrid />
       <div className="viewer">
-        <Viewer3D />
+        <Suspense fallback={<div style={{display:'grid',placeItems:'center',height:'100%',color:'#9ca3af'}}>Cargando vista 3D…</div>}>
+          <Viewer3D />
+        </Suspense>
       </div>
     </div>
   );

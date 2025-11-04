@@ -15,11 +15,11 @@
 - [x] Compile the Project
 	Dependencias instaladas, build OK.
 
-- [ ] Create and Run Task
+- [x] Create and Run Task
 	Completado: tareas de VS Code para dev, build, preview, test, lint y deploy.
 
-- [ ] Launch the Project
-	Pendiente de confirmar.
+- [x] Launch the Project
+	Dev server corriendo y URL abierta en el navegador (http://localhost:5173).
 
 - [x] Ensure Documentation is Complete
 	README creado con instrucciones de ejecución y deploy.

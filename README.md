@@ -36,8 +36,17 @@ npm run format
 ## Deploy
 
 - GitHub Pages (rama `gh-pages`):
-  1. En `package.json` añade `homepage` si usas Pages en subruta (opcional)
-  2. Build y deploy: `npm run build` y luego `npm run deploy`
+  1. Inicializa git y agrega remoto del repo en GitHub (solo la primera vez):
+     - `git init`
+     - `git remote add origin https://github.com/<usuario>/<repo>.git`
+     - `git add -A && git commit -m "init" && git push -u origin main` (o la rama que uses)
+  2. Si tu Pages es bajo subruta (`https://<usuario>.github.io/<repo>/`), construye con base:
+     - Windows PowerShell (temporal):
+       - `$env:VITE_BASE='/<repo>/' ; npm run build ; Remove-Item Env:VITE_BASE`
+     - O usa el script con variable: `npm run deploy:gh` tras definir `VITE_BASE`:
+       - `$env:VITE_BASE='/<repo>/' ; npm run deploy:gh ; Remove-Item Env:VITE_BASE`
+  3. Si tu Pages está en raíz (`<usuario>.github.io`), no necesitas base, sólo:
+     - `npm run deploy`
 
 - Vercel:
   1. Importa el repo en vercel.com
